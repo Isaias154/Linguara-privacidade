@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Linguara</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .intro {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      color: #334155;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    p {
+      margin-bottom: 1rem;
+    }
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+    .highlight-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Política de Privacidade — Linguara</h1>
+      <p class="meta">Última atualização: 6 de dezembro de 2026 &middot; Versão da extensão: 1.3.3</p>
+    </header>
+
+    <p class="intro">
+      Esta Política de Privacidade explica de forma clara, simples e transparente como a extensão <strong>Linguara</strong> funciona, quais dados são processados durante o uso e como protegemos a sua privacidade.
+    </p>
+
+    <h2>1. Qual é a finalidade do Linguara?</h2>
+    <p>
+      O <strong>Linguara</strong> é uma extensão de navegador criada para ajudar você a escrever melhor em português do Brasil (<code>pt-BR</code>). Ele verifica ortografia e gramática em tempo real enquanto você digita em campos de conversa (chats), sugerindo correções rápidas com um clique — inclusive para erros de digitação e palavras duplicadas por engano.
+    </p>
+
+    <h2>2. Onde e como a extensão funciona?</h2>
+    <p>
+      Embora a extensão tenha permissão técnica para operar em qualquer site (<code>&lt;all_urls&gt;</code>), <strong>ela não lê nem monitora páginas inteiras</strong>.
+    </p>
+    <ul>
+      <li><strong>Detecção inteligente de chats:</strong> o Linguara utiliza uma verificação automática local no seu navegador para identificar apenas caixas de texto que fazem parte de uma área de conversa (por exemplo, campos com botão de "enviar" próximo ou rótulos de mensagem).</li>
+      <li><strong>Ignora senhas e campos comuns:</strong> a extensão nunca atua em campos de senha (<code>password</code>) nem em formulários comuns que não sejam identificados como chat.</li>
+      <li><strong>Interface discreta:</strong> um pequeno botão flutuante aparece apenas quando você clica ou digita dentro de um campo de chat reconhecido.</li>
+      <li><strong>Detecção automática, não garantida:</strong> essa identificação é feita por heurística (sinais técnicos da página), não por leitura humana. Ocasionalmente ela pode deixar passar um chat real sem agir, ou, mais raramente, reconhecer como chat um campo que não é.</li>
+    </ul>
+
+    <h2>3. Quais dados são enviados e para onde?</h2>
+    <p>Para realizar a correção gramatical e ortográfica:</p>
+    <ul>
+      <li><strong>Envio pontual para análise:</strong> apenas o texto que você digita dentro do campo de chat ativo (com no mínimo 3 caracteres) é enviado via conexão segura (<code>HTTPS</code>) para a API pública do <strong>LanguageTool</strong> (<code>api.languagetool.org</code>), um serviço externo especializado em processamento de linguagem, mantido por essa empresa e não pelo Linguara.</li>
+      <li><strong>Nenhum dado adicional:</strong> não enviamos seu histórico de navegação, URLs acessadas, cookies, dados de login, ou qualquer outro conteúdo da página além do texto digitado na caixa de mensagem.</li>
+    </ul>
+
+    <h2>4. Cache de Performance (Memória RAM)</h2>
+    <p>
+      Para evitar enviar o mesmo texto repetidas vezes enquanto você edita uma frase — tornando a extensão mais rápida e economizando rede —, o Linguara utiliza um <strong>cache de performance estritamente temporário</strong>:
+    </p>
+    <ul>
+      <li><strong>Funciona apenas na memória RAM:</strong> o cache fica armazenado exclusivamente na memória volátil (RAM) da aba aberta no seu navegador. <strong>Ele nunca é gravado em disco, banco de dados ou arquivo permanente.</strong></li>
+      <li><strong>Isolado por página:</strong> o cache de uma aba não é compartilhado com outras abas, outros sites ou com o servidor da extensão.</li>
+      <li><strong>Apagado automaticamente:</strong> todo o conteúdo em RAM é destruído instantaneamente assim que você <strong>recarrega a página</strong>, <strong>fecha a aba</strong> ou <strong>navega para outro endereço (URL)</strong>. Trocar de aba e voltar, sem recarregar, não apaga o cache.</li>
+      <li><strong>Limite rígido:</strong> guarda no máximo os últimos <strong>30 trechos de texto</strong> verificados naquela sessão; ao atingir esse limite, o item mais antigo é descartado automaticamente.</li>
+    </ul>
+
+    <h2>5. Proteção Automática contra Falhas (Bloqueio / Circuit Breaker)</h2>
+    <p>
+      Para garantir a sua segurança, privacidade e a estabilidade do navegador caso o serviço externo apresente algum problema, o Linguara conta com um <strong>disjuntor automático (Circuit Breaker)</strong>:
+    </p>
+    <ul>
+      <li><strong>Suspensão automática:</strong> se a API do LanguageTool apresentar falhas consecutivas (como instabilidade, lentidão extrema acima de 8 segundos ou erros de servidor), a extensão <strong>interrompe imediatamente o envio de qualquer texto</strong> e entra em modo de pausa automática por <strong>15 minutos</strong>.</li>
+      <li><strong>Transparência visual:</strong> durante o bloqueio, o ícone da extensão exibe o aviso <code>PAUSA</code> e o botão flutuante fica laranja, informando o tempo restante para a reconexão automática.</li>
+      <li><strong>Controle manual:</strong> você pode acompanhar o status ou forçar uma tentativa de reconexão a qualquer momento clicando no ícone da extensão.</li>
+    </ul>
+
+    <h2>6. O que o Linguara NÃO faz</h2>
+    <ul>
+      <li><strong>Não guarda histórico:</strong> não armazenamos mensagens antigas nem criamos perfis de uso.</li>
+      <li><strong>Não vende nem compartilha dados:</strong> não utilizamos seus textos para publicidade, rastreamento, análise de comportamento ou treinamento de modelos de inteligência artificial.</li>
+      <li><strong>Não coleta dados pessoais ocultos:</strong> não exigimos cadastro, login ou e-mail para funcionar.</li>
+    </ul>
+
+    <h2>7. Boas práticas com dados sensíveis</h2>
+    <div class="highlight-box">
+      <p style="margin-bottom: 0;">
+        Como os textos verificados são enviados para análise externa na API do LanguageTool, recomendamos que você <strong>evite digitar informações altamente confidenciais</strong> (como senhas, tokens de acesso, números de cartão, dados bancários ou dados médicos sensíveis) em campos onde a extensão esteja ativa.
+      </p>
+    </div>
+    <p>
+      Se você utiliza o Linguara em ambiente corporativo ou de saúde (como prontuários ou atendimento a pacientes), consulte o documento complementar <code>PRIVACY-LAB.md</code> (incluído no pacote da extensão) para orientações de conformidade com a LGPD.
+    </p>
+
+    <h2>8. Como desativar a extensão</h2>
+    <p>Você tem controle total sobre o funcionamento do Linguara:</p>
+    <ol>
+      <li>Clique no ícone do <strong>Linguara</strong> na barra de extensões do seu navegador.</li>
+      <li>Desative a chave <strong>Verificação ativa</strong> (o selo <code>OFF</code> aparecerá no ícone).</li>
+      <li>Enquanto estiver desligada, a extensão permanece totalmente inativa e nenhum texto sai do seu navegador.</li>
+    </ol>
+
+    <h2>9. Contato</h2>
+    <p>
+      Dúvidas sobre este tratamento de dados podem ser direcionadas ao responsável pela distribuição desta extensão na sua organização.
+    </p>
+
+    <footer>
+      Linguara &mdash; Política de Privacidade (v1.3.3)
+    </footer>
+  </main>
+</body>
+</html>
