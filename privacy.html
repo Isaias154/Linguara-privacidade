@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="icons/icon32.png">
+<title>Linguara — Política de Privacidade</title>
+<style>
+  :root { --ink:#16202c; --paper:#f7f8fa; --muted:#5b6675; --line:#d5dae1; --warn:#8a4b00; --warnbg:#fff2e0; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8ecf1; --paper:#12161b; --muted:#9aa5b3; --line:#2b333d; --warn:#f0b74c; --warnbg:#2a2210; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .warn { background: var(--warnbg); color: var(--warn); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 24px; }
+  code { background: var(--line); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .brand img { width: 28px; height: 28px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <img src="icons/icon48.png" alt="">
+    <h1>Linguara — Política de Privacidade</h1>
+  </div>
+  <p class="updated">Versão 1.4.5 — Atualizado em 20 de dezembro de 2026.</p>
+
+  <h2>O que o Linguara faz</h2>
+  <p>O Linguara é uma extensão Manifest V3 para navegador que auxilia na verificação de ortografia e gramática em português do Brasil em campos de texto identificados como áreas de chat.</p>
+
+  <h2>Onde o Linguara age</h2>
+  <p>A extensão pode ser carregada em sites gerais, mas atua apenas em campos editáveis que a heurística reconhece como parte de uma área de chat (por exemplo, atributos de acessibilidade, sinais semânticos ou controles próximos de envio). Essa identificação é automática e sujeita a variações conforme a estrutura de cada site.</p>
+
+  <h2>Modos de verificação e como os dados são tratados</h2>
+  <ul>
+    <li><strong>API pública (padrão):</strong> quando o Modo Offline está desligado e o circuito de proteção está fechado, o texto do campo de chat é enviado via HTTPS para a API pública do LanguageTool (<code>https://api.languagetool.org/v2/check</code>), operada por terceiros, com suporte a <code>level=default</code> ou <code>level=picky</code> (Modo Formal / Exigente).</li>
+    <li><strong>Modo Offline (<code>Typo.js</code>):</strong> você pode ativar manualmente o <strong>Modo Offline (Typo.js)</strong> no popup para rodar a checagem ortográfica localmente no navegador usando o dicionário <code>pt_BR</code> embarcado (<code>libs/typo.js</code>, <code>libs/pt_BR.aff</code> e <code>libs/pt_BR.dic</code>). Nesse modo, nenhum texto é enviado para a API externa e o Modo Formal / Exigente fica bloqueado por ser exclusivo da API.</li>
+    <li><strong>Contingência automática (<em>Circuit Breaker</em>):</strong> após 3 falhas seguidas na API externa, o Linguara abre um bloqueio automático de 15 minutos (com possibilidade de tentar reconectar manualmente no popup) e recorre ao corretor local <code>Typo.js</code> quando disponível.</li>
+    <li><strong>Cache em memória da página e normalização local:</strong> para evitar requisições repetidas e lidar com abreviações informais comuns do português no Brasil (como <code>vc</code> ou <code>tô</code>), a extensão realiza normalização local e mantém um cache temporário na memória da aba ativa durante a sessão, sem persistir histórico de mensagens em disco.</li>
+  </ul>
+
+  <h2>O que o Linguara NÃO faz</h2>
+  <ul>
+    <li>Não vende, aluga ou compartilha textos digitados para fins publicitários ou treinamento de modelos próprios.</li>
+    <li>Não coleta histórico permanente das suas conversas após a verificação.</li>
+    <li>Não atua em campos de senha ou tipos de entrada não suportados fora do escopo de chat.</li>
+  </ul>
+
+  <h2>Atenção com dados sensíveis</h2>
+  <p>Como a verificação padrão envia o conteúdo do campo de chat para um serviço externo (<code>api.languagetool.org</code>), evite digitar dados pessoais sensíveis, confidenciais ou sujeitos a sigilo (como dados de saúde, documentos ou credenciais) a menos que o uso esteja avaliado e autorizado pela organização responsável pelo ambiente.</p>
+
+  <h2>Seus controles</h2>
+  <ul>
+    <li><strong>Verificação ativa:</strong> liga ou desliga a checagem a qualquer momento pelo popup (exibindo selo <code>OFF</code> quando desligada).</li>
+    <li><strong>Modo Offline (<code>Typo.js</code>):</strong> alterna entre a API pública e a verificação local no navegador (exibindo selo <code>OFFL</code> quando ativado manualmente).</li>
+    <li><strong>Reconexão do circuito:</strong> permite encerrar manualmente a pausa de 15 minutos quando o <em>Circuit Breaker</em> estiver ativo.</li>
+  </ul>
+
+  <h2>Uso em ambientes com dados sensíveis</h2>
+  <p>Para cenários organizacionais que envolvem dados pessoais sensíveis (como atendimento em saúde), consulte também o anexo técnico: <a href="privacy-lab.html">Anexo de Privacidade — Plataformas de Chat Online</a>.</p>
+
+  <h2>Contato</h2>
+  <p>Em caso de dúvidas sobre privacidade ou funcionamento da extensão, utilize o canal de suporte indicado na página oficial da extensão na Chrome Web Store ou no repositório do projeto.</p>
+</main>
+</body>
+</html>
